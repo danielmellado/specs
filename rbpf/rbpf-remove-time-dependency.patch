@@ -1,0 +1,47 @@
+diff --git a/src/lib.rs b/src/lib.rs
+index 1111111..2222222 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -32,8 +32,6 @@
+ extern crate byteorder;
+ extern crate combine;
+ extern crate log;
+-#[cfg(feature = "std")]
+-extern crate time;
+ 
+ #[cfg(not(feature = "std"))]
+ extern crate alloc;
+diff --git a/src/helpers.rs b/src/helpers.rs
+index 1111111..2222222 100644
+--- a/src/helpers.rs
++++ b/src/helpers.rs
+@@ -50,7 +50,16 @@ pub const BPF_KTIME_GETNS_IDX: u32 = 5;
+ #[allow(deprecated)]
+ #[cfg(feature = "std")]
+ pub fn bpf_time_getns (unused1: u64, unused2: u64, unused3: u64, unused4: u64, unused5: u64) -> u64 {
+-    time::precise_time_ns()
++    unsafe {
++        let mut ts: libc::timespec = core::mem::zeroed();
++        if libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut ts) == 0 {
++            let nsec = ts.tv_sec as u64 * 1_000_000_000 + ts.tv_nsec as u64;
++            nsec
++        } else {
++            // Fallback to 0 if clock_gettime fails
++            0
++        }
++    }
+ }
+ 
+ // bpf_trace_printk()
+@@ -251,11 +260,7 @@ pub fn strcmp (arg1: u64, arg2: u64, arg3: u64, unused4: u64, unused5: u64) ->
+ /// ```
+ /// extern crate libc;
+ /// extern crate rbpf;
+-/// extern crate time;
+ ///
+-/// unsafe {
+-///     libc::srand(time::precise_time_ns() as u32)
+-/// }
+ ///
+ /// let n = rbpf::helpers::rand(3, 6, 0, 0, 0);
+ /// assert!(3 <= n && n <= 6);

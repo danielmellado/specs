@@ -1,0 +1,72 @@
+--- rbpf-0.3.0/Cargo.toml	1970-01-01T00:00:01+00:00
++++ rbpf-0.3.0/Cargo.toml	2025-12-04T11:08:23.162898+00:00
+@@ -16,7 +16,6 @@
+ build = false
+ include = [
+     "src/**",
+-    "examples/**",
+     "tests/**",
+     "bench/**",
+     "LICENSE*",
+@@ -41,33 +40,6 @@
+ [lib]
+ name = "rbpf"
+ path = "src/lib.rs"
+-
+-[[example]]
+-name = "allowed_memory"
+-path = "examples/allowed_memory.rs"
+-
+-[[example]]
+-name = "disassemble"
+-path = "examples/disassemble.rs"
+-required-features = ["std"]
+-
+-[[example]]
+-name = "load_elf"
+-path = "examples/load_elf.rs"
+-required-features = ["std"]
+-
+-[[example]]
+-name = "rbpf_plugin"
+-path = "examples/rbpf_plugin.rs"
+-
+-[[example]]
+-name = "to_json"
+-path = "examples/to_json.rs"
+-
+-[[example]]
+-name = "uptime"
+-path = "examples/uptime.rs"
+-required-features = ["std"]
+ 
+ [[test]]
+ name = "assembler"
+@@ -137,19 +109,6 @@
+ version = "0.4.21"
+ default-features = false
+ 
+-[dependencies.time]
+-version = "0.2"
+-optional = true
+-
+-[dev-dependencies.elf]
+-version = "0.0.10"
+-
+-[dev-dependencies.hex]
+-version = "0.4.3"
+-
+-[dev-dependencies.json]
+-version = "0.11"
+-
+ [features]
+ cargo-clippy = []
+ cranelift = [
+@@ -161,7 +120,6 @@
+ ]
+ default = ["std"]
+ std = [
+-    "dep:time",
+     "dep:libc",
+     "combine/std",
+ ]
